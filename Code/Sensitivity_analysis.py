@@ -44,12 +44,12 @@ def simulate_foodweb(beta_values, beta_index, n_spec=150, beta = beta):
                             y0=N_0, method="LSODA", args=(mu_eff, A_eff))  
             
             #compute number of survivors and total population
-            survivors = sol.y[:, -1] > 1e-3            
-            biomass = sum(num for num in sol.y[0:,-1] if num > 1e-3)            
+            survivors = sol.y[:, -1] > 1e-4            
+            biomass = sum(num for num in sol.y[0:,-1] if num > 1e-4)            
 
             #compute stability
             A = A_eff #/ np.linalg.norm(A, ord='fro')      #normalize A
-            ind_s = np.where(sol.y[:,-1] > 1e-3)[0]
+            ind_s = np.where(sol.y[:,-1] > 1e-4)[0]
             A_surv = A_eff[ind_s[:, np.newaxis], ind_s]
             J = -np.diag(sol.y[ind_s,-1])@A_surv       
             J_norm = J 
@@ -147,7 +147,7 @@ beta[1, 0] = 1.6645
 beta[1, 1] = 0.09433
 beta[2, 0] = -1.1012   
 beta[2, 1] = -0.066577
-beta[3, 0] = 0.9637
+beta[3, 0] = -3.29
 beta[3, 1] = -0.04
 beta[4,0] = 1
 beta[5, 0] = -11.83
