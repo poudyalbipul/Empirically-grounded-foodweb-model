@@ -20,7 +20,7 @@ from scipy.integrate import solve_ivp
 beta_base = np.array([[3.1503,  0.4600,    -0.0738], # mu_i
                 [1.6645,    0.2172,     -0.0912], # sigma_i
                 [-1.102,   -0.1533,    0.0309], # \theta_i
-                [0.9637,     -0.04*np.log(10), 0], #x_i
+                [-3.29,     -0.04*np.log(10), 0], #x_i
                 [1,    0,    0.85],   #C_intra and intraspecific competition
                 [-11.83,  -0.00591* np.log(10),  0.31564 ], #attack rate intercept and temp
                 [0.54138,  0.005 * np.log(10),  0 ]]) #attack rate masses
@@ -176,7 +176,8 @@ def compute_LV_param(species_id, T = 20, beta = beta.copy()):
    # cap maximal species interactions
    a_ij[np.abs(a_ij)>2] = 2*np.sign(a_ij[np.abs(a_ij)>2])
 
-   mu = np.log(beta[3,0])*(species_id["m_i"]**beta[3,1])
+   mu = beta[3,0] + np.log(species_id["m_i"])*beta[3,1]
+   mu = -np.exp(mu)
 
    mu[0] = species_id["K"]*a_ij[0,0]
    return mu, a_ij
@@ -373,7 +374,7 @@ if __name__ == "__main__":
               ax[i].semilogy(sol.t, sol.y[j], color = colors[j])
        ax[i].set_ylim([1e-5, K_global*1.5])
     
-       surv = sol.y[:,-1]>1e-3
+       surv = sol.y[:,-1]>1e-4
        length = sum(surv)
        n_full = compute_links(species_id).shape[0]
        surv_full = np.zeros(n_full, dtype = bool)
