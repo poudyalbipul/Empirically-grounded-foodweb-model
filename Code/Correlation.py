@@ -33,9 +33,9 @@ def simulate_communities(n_times, n_spec, beta = beta ):
                         y0=N_0, method="LSODA", args=(mu_eff, A_eff))  
         
         # compute total population and species richness
-        survivors = sol.y[:, -1] > 1e-3            
+        survivors = sol.y[:, -1] > 1e-4            
         #m_i = np.array(species_id["m_i"])
-        survivors_nonbasal = sol.y[:,-1] > 1e-3
+        survivors_nonbasal = sol.y[:,-1] > 1e-4
         #biomass = sum(num for num in sol.y[1:,-1] if num > 1)     
         #bodysize = m_i[1:][survivors_nonbasal] * sol.y[1:,-1][survivors_nonbasal]
  
@@ -49,7 +49,7 @@ def simulate_communities(n_times, n_spec, beta = beta ):
             nonbasal_population = np.nansum(surviving_pops) 
             basal_population = sol.y[0,-1]
                         
-            ind_s = np.where(sol.y[:,-1] > 1e-3)[0]
+            ind_s = np.where(sol.y[:,-1] > 1e-4)[0]
             A_surv = A_eff[np.ix_(ind_s, ind_s)]
             J_norm = -np.diag(sol.y[:,-1][ind_s])@A_surv
     
@@ -103,5 +103,5 @@ simulation_data = pd.DataFrame({"Diversity": Results[0], "Total_biomass": Result
 
 
 
-excel_path = "community_outcomes_trial.xlsx"
+excel_path = "community_outcomes.xlsx"
 simulation_data.to_excel(excel_path, index=False)
